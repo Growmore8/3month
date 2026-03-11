@@ -56,7 +56,9 @@ img{width:42px; height:42px; border-radius:50%;}
     color:white;
     font-size:12px;
 }
-.red{background:#ef4444; font-weight:bold;}
+/* Status colors */
+.immediate{background:#9b111e; font-weight:bold;} /* Dark Red for Immediate Termination */
+.red{background:#ef4444; font-weight:bold;}       /* Regular Termination Eligible */
 .yellow{background:#facc15; color:black; font-weight:bold;}
 .green{background:#16a34a;}
 </style>
@@ -68,6 +70,7 @@ img{width:42px; height:42px; border-radius:50%;}
 <div class="rules">
 <b>Performance Rules</b><br>
 • Monthly Target: <b>8 Sales</b><br>
+• 3 months all zero → <b>Immediate Termination</b> (Dark Red)<br>
 • 3-month total &lt; 20% → <b>Termination Eligible</b> (Red)<br>
 • 3-month total ≥ 20% but &lt;25% → <b>Warning – Can Improve</b> (Yellow)<br>
 • 2-month total &lt; 50% → <b>Final Warning</b> (Yellow)<br>
@@ -124,7 +127,12 @@ document.querySelectorAll("#staffTable tbody tr").forEach(row=>{
         <span>${total}/${totalTarget} (${percent.toFixed(0)}%)</span>
     </div>`;
 
-    if(total/totalTarget < 0.20){
+    // Immediate termination if all three months are zero
+    if(jan===0 && feb===0 && mar===0){
+        statusCell.innerText = "Immediate Termination";
+        statusCell.className = "immediate";
+    }
+    else if(total/totalTarget < 0.20){
         statusCell.innerText = "Termination Eligible";
         statusCell.className = "red";
     } else if(total/totalTarget >= 0.20 && total/totalTarget < 0.25){
